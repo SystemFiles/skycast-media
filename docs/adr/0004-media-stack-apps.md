@@ -52,8 +52,8 @@ the least work, and the rest is the smallest set that automates Usenet.
 * **Images:** exact tags. The home-operations images run as non-root, which
   fits the `restricted` Pod Security level the namespace warns on.
   LinuxServer images start as root.
-* **Workloads:** one namespace, `skycast-media`. Each app is a single-replica
-  Deployment with `strategy: Recreate`. Recyclarr is a CronJob. Plain
+* **Workloads:** one namespace, `skycast-media`. Each app, Recyclarr
+  included, is a single-replica Deployment with `strategy: Recreate`. Plain
   kustomize under `deploy/`, which the platform registration points at.
 * **Placement:** Plex requests `gpu.intel.com/i915: 1` and tolerates the GPU
   node's taint, which places it on the gizmo GPU worker (platform ADR-0055).
@@ -79,7 +79,9 @@ the least work, and the rest is the smallest set that automates Usenet.
 
 ### Confirmation
 
-* Every app's pod is Ready in `skycast-media`, and none runs as root.
+* Every app's pod is Ready in `skycast-media`, and none runs as root except
+  Plex. The official Plex image starts as root and then runs the server as
+  its `plex` user, so Plex runs as root with no added capabilities.
 * A request in Seerr becomes a download in SABnzbd and then a playable title
   in Plex, with no manual step.
 
