@@ -1,0 +1,57 @@
+# @DATA_DIR@ is replaced with the absolute .data path by `make up`.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  kubeProxyMode: nftables
+# This node image already contains its control-plane images from public ECR.
+kubeadmConfigPatches:
+  - |
+    kind: ClusterConfiguration
+    apiVersion: kubeadm.k8s.io/v1beta4
+    imageRepository: public.ecr.aws/eks-distro/kubernetes
+    etcd:
+      local:
+        imageRepository: public.ecr.aws/eks-distro/etcd-io
+        imageTag: v3.6.12-eks-1-37-4
+    dns:
+      imageRepository: public.ecr.aws/eks-distro/coredns
+      imageTag: v1.14.7-eks-1-37-4
+nodes:
+  - role: control-plane
+    image: public.ecr.aws/eks-anywhere/kubernetes-sigs/kind/node:v1.37.1-eks-d-1-37-4-eks-a-131
+    extraMounts:
+      - hostPath: @DATA_DIR@
+        containerPath: /mnt/skycast
+    extraPortMappings:
+      - containerPort: 30096
+        hostPort: 8096
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30055
+        hostPort: 5055
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30112
+        hostPort: 8112
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30989
+        hostPort: 8989
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30878
+        hostPort: 7878
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30767
+        hostPort: 6767
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30696
+        hostPort: 9696
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30191
+        hostPort: 8191
+        listenAddress: "127.0.0.1"
+        protocol: TCP

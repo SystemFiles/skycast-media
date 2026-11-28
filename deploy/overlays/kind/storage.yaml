@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: skycast-config
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: skycast-kind
+  claimRef:
+    namespace: media
+    name: config
+  hostPath:
+    path: /mnt/skycast/config
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: skycast-media
+spec:
+  capacity:
+    storage: 50Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: skycast-kind
+  claimRef:
+    namespace: media
+    name: media
+  hostPath:
+    path: /mnt/skycast/media
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: config
+  namespace: media
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: skycast-kind
+  volumeName: skycast-config
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: media
+  namespace: media
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: skycast-kind
+  volumeName: skycast-media
+  resources:
+    requests:
+      storage: 50Gi

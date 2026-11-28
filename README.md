@@ -1,16 +1,31 @@
-# AI-native repo template
+# skycast-media
 
-A minimal starting point for a long-lived repo that humans and agents share:
-agent instructions, architecture decision records, Conventional Commits, and
-SemVer releases.
+Media server for the home cluster. This slice runs it locally on kind.
 
-## Use this template
+## Local cluster
 
-On GitHub, choose **Use this template**, then **Create a new repository**.
+Needs Docker, [kind](https://kind.sigs.k8s.io/), and kubectl.
 
-## Customize
+```bash
+make up
+make down
+```
 
-- `README.md`: say what the new repo is.
-- `AGENTS.md`: replace the overview and commands placeholders.
-- Register an ARC runner named after the new repo. The workflows already
-  use that name, and they stay queued until the runner exists.
+`make up` creates a cluster named `skycast`, mounts `.data/` (gitignored) into
+the node for config and media, and deploys `deploy/overlays/kind`. Changing the
+kind config means `make down` and then `make up` again.
+
+| App | URL |
+| --- | --- |
+| Jellyfin | http://127.0.0.1:8096 |
+| Jellyseerr | http://127.0.0.1:5055 |
+| Sonarr | http://127.0.0.1:8989 |
+| Radarr | http://127.0.0.1:7878 |
+| Bazarr | http://127.0.0.1:6767 |
+| Prowlarr | http://127.0.0.1:9696 |
+| Deluge | http://127.0.0.1:8112 |
+| FlareSolverr | http://127.0.0.1:8191 |
+
+Inside the cluster, service names match the old Compose hostnames (`deluge`,
+`sonarr`, and the rest). Deluge's daemon is `deluge:58846`; its web UI is
+`deluge:8112`.
