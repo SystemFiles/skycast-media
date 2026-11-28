@@ -28,3 +28,4 @@ we picked one. ADRs use the [MADR](https://adr.github.io/madr/) format
 | [0001](0001-semantic-versioning.md) | Version releases with SemVer | accepted |
 | [0002](0002-conventional-commits.md) | Use Conventional Commits | accepted |
 | [0003](0003-trunk-based-development.md) | Use trunk-based development | accepted |
+| [0004](0004-media-stack-apps.md) | Run Plex, Seerr, Prowlarr, Sonarr, Radarr, SABnzbd and Recyclarr as the media stack, with Usenet as the only download source | accepted |
