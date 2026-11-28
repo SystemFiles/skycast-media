@@ -30,3 +30,4 @@ we picked one. ADRs use the [MADR](https://adr.github.io/madr/) format
 | [0003](0003-trunk-based-development.md) | Use trunk-based development | accepted |
 | [0004](0004-media-stack-apps.md) | Run Plex, Seerr, Prowlarr, Sonarr, Radarr, SABnzbd and Recyclarr as the media stack, with Usenet as the only download source | accepted |
 | [0005](0005-storage-and-data-layout.md) | Keep media and downloads on one shared NFS volume, app state in CloudNativePG, and only Plex, Seerr and SABnzbd on local disks | accepted |
+| [0006](0006-exposure-and-sign-in.md) | Put Plex and Seerr on the public `apps` Gateway, and the admin apps on the home-only `k8s` Gateway behind oauth2-proxy and Keycloak | accepted |
