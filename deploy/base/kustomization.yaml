@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: skycast-media
+labels:
+  - pairs:
+      kube.sykesdev.ca/purpose: general
+      app.kubernetes.io/part-of: skycast-media
+    includeTemplates: true
+resources:
+  - db.yaml
+  - data.yaml
+  - plex.yaml
+  - seerr.yaml
+  - prowlarr.yaml
+  - sonarr.yaml
+  - radarr.yaml
+  - sabnzbd.yaml
+  - recyclarr.yaml
+configMapGenerator:
+  - name: skycast-media-env
+    envs:
+      - skycast-media.env
+  - name: recyclarr
+    files:
+      - recyclarr.yml
