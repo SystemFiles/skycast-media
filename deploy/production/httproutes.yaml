@@ -1,0 +1,29 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: plex
+spec:
+  parentRefs:
+    - name: apps
+      namespace: platform-gateway
+  hostnames:
+    - plex.apps.sykesdev.ca
+  rules:
+    - backendRefs:
+        - name: plex
+          port: 32400
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: media
+spec:
+  parentRefs:
+    - name: k8s
+      namespace: platform-gateway
+  hostnames:
+    - media.k8s.sykesdev.ca
+  rules:
+    - backendRefs:
+        - name: oauth2-proxy
+          port: 4180
