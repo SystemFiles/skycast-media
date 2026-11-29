@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+# SealedSecret values are ciphertext that only the in-cluster controller can decrypt.
+[[allowlists]]
+description = "Sealed Secrets ciphertext"
+regexTarget = "line"
+regexes = ['''^\s+[\w.-]+: Ag[A-Za-z0-9+/]{500,}={0,2}$''']

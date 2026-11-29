@@ -1,2 +1,3 @@
 .data/
 local/kind/api-keys.env
+.rendered/
