@@ -57,14 +57,18 @@ steps.
   schedule, with `recyclarr.yml` in a ConfigMap. It syncs TRaSH Guides
   quality definitions, quality profiles, custom formats and naming to Sonarr
   and Radarr. UI edits to those are overwritten.
-* **Plex IPv6:** an init container sets `EnableIPv6="1"` in Plex's
-  `Preferences.xml` before every start. The cluster is IPv6-only, Plex
-  listens on IPv4 until this is on, and the image has no variable for it.
-  This is the only setting the stack writes into an app's own file.
+* **Plex bootstrap:** an init container prepares a fresh Plex volume, and
+  leaves it alone after that:
+  * If `Preferences.xml` doesn't exist, it writes one with
+    `IPNetworkType="v6only"` (the cluster is IPv6-only), the custom access
+    URL (ADR-0006), `FriendlyName`, local discovery off, an hourly library
+    scan and low-priority scans. Later UI changes are kept.
+  * If the server isn't claimed, it gets a claim token from plex.tv with the
+    owner's account token, from SealedSecret `skycast-media-plex-account`,
+    and hands it to the image's `PLEX_CLAIM_FILE`. A claim token lasts
+    about 4 minutes, too short to store.
 * **UI steps, once, listed in `CONTRIBUTING.md`:**
-  * Plex: claim the server through `kubectl port-forward` (a claim token is
-    valid for about 4 minutes, too short for a SealedSecret), add libraries,
-    turn on hardware transcoding, set custom access URL and LAN Networks
+  * Plex: add libraries, turn on hardware transcoding, set LAN Networks
     (ADR-0006), share with friends.
   * Prowlarr: add indexers and the Usenet credentials, and link Sonarr and
     Radarr. Prowlarr then syncs indexers to both.
@@ -83,7 +87,9 @@ steps.
   Seerr settings are only in the apps' storage. Losing it means repeating
   the UI steps
 * Bad, because Plex's settings live in `Preferences.xml` on its volume, so a
-  rebuild from Git doesn't restore them
+  rebuild from Git restores only the seeded ones and the claim
+* Bad, because the sealed plex.tv account token gives full access to the
+  owner's Plex account, and cluster admins can read it
 * Bad, because Recyclarr overwrites quality profile edits made in the UI
 
 ### Confirmation
@@ -114,8 +120,8 @@ The devopsarr providers manage indexers, download clients and root folders.
 * Good, because it could cover Plex and Seerr settings
 * Bad, because the apps rewrite those files, so Git and the app drift
   apart, and it's bespoke
-* Used only for Plex's `EnableIPv6`, one attribute enforced on every start,
-  because Plex can't run on the cluster without it
+* Used only to seed a fresh Plex volume, once, because Plex has no
+  variables for these settings
 
 ### Configure everything in the UIs
 
