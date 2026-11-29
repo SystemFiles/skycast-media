@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: skycast-media
+  labels:
+    kube.sykesdev.ca/purpose: general
+    app.kubernetes.io/part-of: skycast-media
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted

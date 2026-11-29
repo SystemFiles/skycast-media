@@ -1,0 +1,52 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: skycast-media-db
+spec:
+  instances: 2
+  storage:
+    size: 5Gi
+  inheritedMetadata:
+    labels:
+      kube.sykesdev.ca/purpose: general
+      app.kubernetes.io/part-of: skycast-media
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: sonarr
+spec:
+  name: sonarr
+  owner: app
+  cluster:
+    name: skycast-media-db
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: radarr
+spec:
+  name: radarr
+  owner: app
+  cluster:
+    name: skycast-media-db
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: prowlarr
+spec:
+  name: prowlarr
+  owner: app
+  cluster:
+    name: skycast-media-db
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: seerr
+spec:
+  name: seerr
+  owner: app
+  cluster:
+    name: skycast-media-db

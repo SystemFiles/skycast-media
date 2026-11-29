@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - data.yaml
+  - ../../deploy/base
+secretGenerator:
+  - name: skycast-media-api-keys
+    namespace: skycast-media
+    envs:
+      - api-keys.env
+patches:
+  - target:
+      kind: PersistentVolumeClaim
+      name: data
+    patch: |-
+      - op: add
+        path: /spec/storageClassName
+        value: ""
+      - op: add
+        path: /spec/volumeName
+        value: skycast-media-data
+  - target:
+      kind: Cluster
+      name: skycast-media-db
+    patch: |-
+      - op: replace
+        path: /spec/instances
+        value: 1
