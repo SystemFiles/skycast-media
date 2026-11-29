@@ -71,6 +71,12 @@ spec:
             httpGet:
               path: /identity
               port: http
+          livenessProbe:
+            httpGet:
+              path: /identity
+              port: http
+            timeoutSeconds: 5
+            failureThreshold: 6
           securityContext:
             allowPrivilegeEscalation: false
           volumeMounts:
