@@ -4,6 +4,7 @@ resources:
   - ../base
   - api-keys.yaml
   - oauth2-proxy-secret.yaml
+  - plex-account.yaml
 patches:
   - target:
       kind: PersistentVolumeClaim

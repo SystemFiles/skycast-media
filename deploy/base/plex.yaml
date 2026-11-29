@@ -15,14 +15,55 @@ spec:
         app.kubernetes.io/name: plex
     spec:
       securityContext:
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        - name: bootstrap
+          image: plexinc/pms-docker:1.43.5.11079-b3b13e506
+          command:
+            - sh
+            - -euc
+            - |
+              f="/config/Library/Application Support/Plex Media Server/Preferences.xml"
+              if [ ! -e "$f" ]; then
+                mkdir -p "$(dirname "$f")"
+                printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' \
+                  '<Preferences IPNetworkType="v6only" customConnections="https://plex.apps.sykesdev.ca:443" FriendlyName="skycast-media" GdmEnabled="0" ScheduledLibraryUpdatesEnabled="1" ScannerLowPriority="1"/>' > "$f"
+              fi
+              if [ -n "${PLEX_ACCOUNT_TOKEN:-}" ] && ! grep -q 'PlexOnlineToken="[^"]' "$f"; then
+                curl -fsS -H "X-Plex-Token: $PLEX_ACCOUNT_TOKEN" -H "X-Plex-Client-Identifier: skycast-media" -H "Accept: application/json" \
+                  https://plex.tv/api/claim/token.json | sed -n 's/.*"token":"\([^"]*\)".*/\1/p' > /claim/token
+              fi
+          env:
+            - name: PLEX_ACCOUNT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: skycast-media-plex-account
+                  key: token
+                  optional: true
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: claim
+              mountPath: /claim
       containers:
         - name: plex
           image: plexinc/pms-docker:1.43.5.11079-b3b13e506
           envFrom:
             - configMapRef:
                 name: skycast-media-env
+          env:
+            - name: PLEX_CLAIM_FILE
+              value: /claim/token
           ports:
             - name: http
               containerPort: 32400
@@ -40,10 +81,14 @@ spec:
             - name: data
               mountPath: /data
               readOnly: true
+            - name: claim
+              mountPath: /claim
       volumes:
         - name: config
           persistentVolumeClaim:
             claimName: plex-config
+        - name: claim
+          emptyDir: {}
         - name: transcode
           emptyDir:
             sizeLimit: 10Gi
