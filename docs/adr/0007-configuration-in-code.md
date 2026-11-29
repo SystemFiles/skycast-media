@@ -57,6 +57,10 @@ steps.
   schedule, with `recyclarr.yml` in a ConfigMap. It syncs TRaSH Guides
   quality definitions, quality profiles, custom formats and naming to Sonarr
   and Radarr. UI edits to those are overwritten.
+* **Plex IPv6:** an init container sets `EnableIPv6="1"` in Plex's
+  `Preferences.xml` before every start. The cluster is IPv6-only, Plex
+  listens on IPv4 until this is on, and the image has no variable for it.
+  This is the only setting the stack writes into an app's own file.
 * **UI steps, once, listed in `CONTRIBUTING.md`:**
   * Plex: claim the server through `kubectl port-forward` (a claim token is
     valid for about 4 minutes, too short for a SealedSecret), add libraries,
@@ -110,6 +114,8 @@ The devopsarr providers manage indexers, download clients and root folders.
 * Good, because it could cover Plex and Seerr settings
 * Bad, because the apps rewrite those files, so Git and the app drift
   apart, and it's bespoke
+* Used only for Plex's `EnableIPv6`, one attribute enforced on every start,
+  because Plex can't run on the cluster without it
 
 ### Configure everything in the UIs
 
