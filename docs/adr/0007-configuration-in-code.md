@@ -50,11 +50,13 @@ steps.
 * **SealedSecret `skycast-media-api-keys`:** one API key each for Sonarr,
   Radarr, Prowlarr and SABnzbd, set by `*__AUTH__APIKEY` and
   `SABNZBD__API_KEY`. Fixed keys let the apps be linked once and stay linked.
+  Also the key the Recyclarr server requires, `RECYCLARR_API_KEY`.
 * **Postgres credentials:** from CloudNativePG's `skycast-media-db-app`
   Secret, through `secretKeyRef`.
-* **Recyclarr:** a CronJob, daily, with `recyclarr.yml` in a ConfigMap. It
-  syncs TRaSH Guides quality definitions, quality profiles, custom formats and
-  naming to Sonarr and Radarr. UI edits to those are overwritten.
+* **Recyclarr:** the v9 server as a Deployment, syncing daily on its built-in
+  schedule, with `recyclarr.yml` in a ConfigMap. It syncs TRaSH Guides
+  quality definitions, quality profiles, custom formats and naming to Sonarr
+  and Radarr. UI edits to those are overwritten.
 * **UI steps, once, listed in `CONTRIBUTING.md`:**
   * Plex: claim the server through `kubectl port-forward` (a claim token is
     valid for about 4 minutes, too short for a SealedSecret), add libraries,
@@ -119,5 +121,6 @@ The devopsarr providers manage indexers, download clients and root folders.
 * Servarr environment variables: <https://wiki.servarr.com/useful-tools>
 * Plex first-run variables: <https://github.com/plexinc/pms-docker>
 * SABnzbd image variables: <https://github.com/home-operations/containers/blob/main/apps/sabnzbd/entrypoint.sh>
-* Recyclarr: <https://recyclarr.dev>
+* Recyclarr: <https://recyclarr.dev>. v9 replaced cron runs with a server:
+  <https://recyclarr.dev/guide/upgrade-guide/v9.0/>
 * Can be revisited with the OpenTofu providers once the stack is stable.
