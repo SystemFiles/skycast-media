@@ -1,0 +1,19 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: skycast-media-plex-account
+  namespace: skycast-media
+  labels:
+    app.kubernetes.io/part-of: skycast-media
+    kube.sykesdev.ca/purpose: general
+spec:
+  encryptedData:
+    token: AgBn39poo8YgBsm0ZSsutf91VD/b0iOVt/3ljVRbXniOggka6cLTGvH6xwAq8AcFfdfi/2PHp0RaWnNQ10nCSE8RNRpPCB+3MhIBr++0Ei9/sINn74XIwZO1OIGSVRNKCVVnKYl7/nFuINAddmTVBrt6K8CAKGkkRbXy1kqsPFdiU2EADXKTndc0d4s1+VrG/sqapldoRq9ez1nsrVpxFs2Wr8FoNDtXmKvDIWkNg26JejIXe0X0C7c9cqdjzIQUdtiHBJsD3lNsI12jlqUeWgtOCO5mLtVbcZjchiP7k43L7TQTln+vx+MrgmYT8oJvkLjHAt073HgA3tGteNnyylsUxiC3JovADM64qzVYK74QdOnjEBOyQnzpmV04qVpV5Dp3Qx7zRPd1yx4LG1BnIHFy5CAUUzqOKk+eYlSrvUkJ5wwySJQM+LPCBayor+D0uqR9cC7ME2MPtYyhTT9PV+6jfRmEyqdUjwWMPAv/PxRSmp4l71IB7TCVQ54xYjl4e4OIoJ9wPxlVr9aHMl5x9f8QZPoPwRMDX0e1zQnlil0kSaEPNF24nOycJjkZxNWJ5Tcc+c3aq4oIYiZRs4gALG4MLSHlq1kprkT84KiU9bbs0CKpkGJCr7rXBmLH39oBJcRl/PSyVbbU7ISYA2ZCXJshUEolEw4Sp5R2aGjZRGBFuh/OSm/Ldz5M4im4K120O82VqIdGGueA2w1rBZl8mm/me+tE9w==
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/part-of: skycast-media
+        kube.sykesdev.ca/purpose: general
+      name: skycast-media-plex-account
+      namespace: skycast-media
