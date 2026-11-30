@@ -31,9 +31,15 @@ spec:
                 printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' \
                   '<Preferences IPNetworkType="v6only" customConnections="https://plex.apps.sykesdev.ca:443" FriendlyName="skycast-media" GdmEnabled="0" ScheduledLibraryUpdatesEnabled="1" ScannerLowPriority="1"/>' > "$f"
               fi
-              if [ -n "${PLEX_ACCOUNT_TOKEN:-}" ] && ! grep -q 'PlexOnlineToken="[^"]' "$f"; then
-                curl -fsS -H "X-Plex-Token: $PLEX_ACCOUNT_TOKEN" -H "X-Plex-Client-Identifier: skycast-media" -H "Accept: application/json" \
-                  https://plex.tv/api/claim/token.json | sed -n 's/.*"token":"\([^"]*\)".*/\1/p' > /claim/token
+              t=$(sed -n 's/.*PlexOnlineToken="\([^"]*\)".*/\1/p' "$f")
+              if [ -n "$t" ] && [ "$(curl -sS -o /dev/null -w '%{http_code}' -H "X-Plex-Token: $t" -H "X-Plex-Client-Identifier: skycast-media" https://plex.tv/api/v2/user)" = 401 ]; then
+                sed -i -E 's/ PlexOnline(Token|Username|Mail|Home)="[^"]*"//g' "$f"
+                t=
+              fi
+              if [ -n "${PLEX_ACCOUNT_TOKEN:-}" ] && [ -z "$t" ]; then
+                c=$(curl -fsS -H "X-Plex-Token: $PLEX_ACCOUNT_TOKEN" -H "X-Plex-Client-Identifier: skycast-media" -H "Accept: application/json" \
+                  https://plex.tv/api/claim/token.json)
+                echo "$c" | sed -n 's/.*"token":"\([^"]*\)".*/\1/p' > /claim/token
               fi
           env:
             - name: PLEX_ACCOUNT_TOKEN
