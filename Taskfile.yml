@@ -22,6 +22,24 @@ tasks:
     cmds:
       - kind delete cluster --name skycast-media
 
+  render:
+    desc: Render deploy/production and local/kind into .rendered/
+    deps: [api-keys]
+    cmds:
+      - mkdir -p .rendered
+      - kubectl kustomize deploy/production > .rendered/production.yaml
+      - kubectl kustomize local/kind > .rendered/kind.yaml
+
+  lint:
+    desc: Run actionlint, zizmor, gitleaks, kubeconform, and trivy
+    deps: [render]
+    cmds:
+      - actionlint -shellcheck=
+      - zizmor --offline --no-progress .
+      - gitleaks git --no-banner --redact --log-opts="--branches --remotes"
+      - kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.37.1 -summary .rendered/
+      - trivy config --quiet --severity HIGH,CRITICAL --exit-code 1 --skip-version-check --skip-check-update --ignore-policy .trivy/ignore.rego .rendered/
+
   api-keys:
     internal: true
     status:
