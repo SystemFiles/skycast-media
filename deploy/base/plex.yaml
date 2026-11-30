@@ -19,6 +19,22 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       initContainers:
+        - name: data-layout
+          image: plexinc/pms-docker:1.43.5.11079-b3b13e506
+          command:
+            - sh
+            - -euc
+            - |
+              for d in usenet usenet/incomplete usenet/complete usenet/complete/tv usenet/complete/movies media media/tv media/movies; do
+                mkdir -p "/data/$d"
+                chown 1000:1000 "/data/$d"
+              done
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: data
+              mountPath: /data
         - name: bootstrap
           image: plexinc/pms-docker:1.43.5.11079-b3b13e506
           command:
@@ -107,7 +123,6 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: data
-            readOnly: true
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
