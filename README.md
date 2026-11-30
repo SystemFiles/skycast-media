@@ -9,12 +9,13 @@ Radarr, SABnzbd and Recyclarr ([ADR-0004](docs/adr/0004-media-stack-apps.md)).
 
 ## Run it locally
 
-Needs Docker with about 3 GB of free memory, kind, kubectl, helm and openssl.
-Run from the repo root.
+Needs Docker with about 3 GB of free memory, openssl and
+[mise](https://mise.jdx.dev). `mise install` sets up kind, kubectl, helm and
+Task. Run from the repo root.
 
 ```sh
-make up    # create the cluster and deploy the stack
-make down  # delete the cluster
+task up    # create the cluster and deploy the stack
+task down  # delete the cluster
 ```
 
 Open an app with a port-forward, for example:
