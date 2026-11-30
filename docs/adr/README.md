@@ -32,3 +32,5 @@ we picked one. ADRs use the [MADR](https://adr.github.io/madr/) format
 | [0005](0005-storage-and-data-layout.md) | Keep media and downloads on one shared NFS volume, app state in CloudNativePG, and only Plex, Seerr and SABnzbd on local disks | accepted |
 | [0006](0006-exposure-and-sign-in.md) | Put Plex and Seerr on the public `apps` Gateway, and the admin apps on the home-only `k8s` Gateway behind oauth2-proxy and Keycloak | accepted |
 | [0007](0007-configuration-in-code.md) | Configure the stack from Git with environment variables, SealedSecrets and Recyclarr, and list the few UI-only steps | accepted |
+| [0008](0008-task-and-mise.md) | Run repo commands with Task and pin their tools with mise | accepted |
+| [0009](0009-lint-pull-requests.md) | Lint workflows, secrets and manifests on every pull request | accepted |
