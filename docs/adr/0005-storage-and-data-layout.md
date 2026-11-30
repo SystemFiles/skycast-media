@@ -47,7 +47,8 @@ and Postgres takes app state off local disks, so most apps can run anywhere.
   ```
 
   Incomplete downloads start on NFS too. They move to a local volume only if
-  the SMR disks turn out too slow.
+  the SMR disks turn out too slow. An init container in the Plex pod creates
+  these folders and gives them to UID/GID `1000`.
 * **Postgres:** one CloudNativePG `Cluster`, `skycast-media-db`, two
   instances on different hosts. `Database` resources for `sonarr`, `radarr`,
   `prowlarr` and `seerr`, owned by the app user. The *arr log databases are
