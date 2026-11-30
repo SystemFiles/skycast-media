@@ -2,7 +2,7 @@
 
 ## Overview
 
-<!-- What this repo is, and how it is laid out. -->
+The media stack on the sykesdev platform (ADR-0004). Argo CD deploys `deploy/production` from `main`. Layout and local runs: `README.md`.
 
 ## Hard rules for this repo
 
@@ -25,7 +25,7 @@
 - Live systems: read freely; change only after an explicit OK each time, back up first, verify after.
 - Never assume the human did something (stored a secret, merged, applied). Say exactly what to do and where, then wait.
 - Use jj, not git, in one isolated jj workspace per task. Rebase onto `trunk()` before pushing. No AI co-author trailers.
-- PRs reference their issue.
+- PRs reference their issue. Run `task lint` before pushing.
 
 ## Rules
 
@@ -34,10 +34,10 @@
  - never ship a commit if there is dead code or code that would be made dead in the commit
  - never ship a commit without a deslop pass (remove unnecessary comments, defensive code and inconsistent style)
  - build the minimal possible solution first and expand only if absolutely necessary (LESS CODE IS BETTER)
- - prefer inline CI steps and pinned maintained actions over bespoke scripts
+ - prefer inline CI steps, Taskfile tasks, and pinned maintained actions or `mise.toml` tools over bespoke scripts
 - Conventional commits (ADR-0002), semver (ADR-0001).
 - PRs: use `.github/PULL_REQUEST_TEMPLATE.md`; minimal, plain, jargon-free prose.
 
 ## Commands
 
-<!-- Commands that build, test, and lint this repo. -->
+`mise install`, then `task lint`. `task up` / `task down` for the local kind cluster.
