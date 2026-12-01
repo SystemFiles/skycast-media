@@ -37,7 +37,7 @@ tasks:
       - actionlint -shellcheck=
       - zizmor --offline --no-progress .
       - gitleaks git --no-banner --redact --log-opts="--branches --remotes"
-      - kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.37.1 -summary .rendered/
+      - kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.37.3 -summary .rendered/
       - trivy config --quiet --severity HIGH,CRITICAL --exit-code 1 --skip-version-check --skip-check-update --ignore-policy .trivy/ignore.rego .rendered/
 
   api-keys:
