@@ -46,6 +46,8 @@ spec:
               mountPath: /config
             - name: data
               mountPath: /data
+            - name: incomplete
+              mountPath: /data/usenet/incomplete
       volumes:
         - name: config
           persistentVolumeClaim:
@@ -53,6 +55,9 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: data
+        - name: incomplete
+          persistentVolumeClaim:
+            claimName: sabnzbd-incomplete
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -64,6 +69,17 @@ spec:
   resources:
     requests:
       storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sabnzbd-incomplete
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 64Gi
 ---
 apiVersion: v1
 kind: Service
