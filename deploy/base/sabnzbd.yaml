@@ -36,6 +36,8 @@ spec:
             httpGet:
               path: /sabnzbd/api?mode=version
               port: http
+            timeoutSeconds: 5
+            failureThreshold: 6
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
