@@ -99,6 +99,11 @@ spec:
               port: http
             timeoutSeconds: 5
             failureThreshold: 6
+          resources:
+            requests:
+              memory: 2Gi
+            limits:
+              memory: 16Gi
           securityContext:
             allowPrivilegeEscalation: false
           volumeMounts:
@@ -119,7 +124,8 @@ spec:
           emptyDir: {}
         - name: transcode
           emptyDir:
-            sizeLimit: 10Gi
+            medium: Memory
+            sizeLimit: 8Gi
         - name: data
           persistentVolumeClaim:
             claimName: data
