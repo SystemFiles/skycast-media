@@ -16,6 +16,7 @@ resources:
   - radarr.yaml
   - sabnzbd.yaml
   - recyclarr.yaml
+  - decluttarr.yaml
 configMapGenerator:
   - name: skycast-media-env
     envs:
@@ -23,3 +24,6 @@ configMapGenerator:
   - name: recyclarr
     files:
       - recyclarr.yml
+  - name: decluttarr
+    files:
+      - config.yaml=decluttarr-cfg.yml

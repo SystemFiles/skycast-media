@@ -1,7 +1,8 @@
 # skycast-media
 
 The media server on the sykesdev platform: Plex, Seerr, Prowlarr, Sonarr,
-Radarr, SABnzbd and Recyclarr ([ADR-0004](docs/adr/0004-media-stack-apps.md)).
+Radarr, SABnzbd and Recyclarr ([ADR-0004](docs/adr/0004-media-stack-apps.md)),
+plus Decluttarr ([ADR-0011](docs/adr/0011-clean-up-downloads-with-decluttarr.md)).
 
 - `deploy/base`: the manifests every environment shares
 - `deploy/production`: what the platform deploys
