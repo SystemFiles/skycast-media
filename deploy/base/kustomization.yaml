@@ -22,4 +22,4 @@ configMapGenerator:
       - skycast-media.env
   - name: recyclarr
     files:
-      - recyclarr.yml
+      - recyclarr.yml=recyclarr-cfg.yml
