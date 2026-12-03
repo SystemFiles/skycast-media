@@ -1,0 +1,23 @@
+general:
+  test_run: true
+
+jobs:
+  remove_failed_downloads:
+  remove_failed_imports:
+  remove_missing_files:
+  remove_orphans:
+  remove_slow:
+  remove_unmonitored:
+
+instances:
+  sonarr:
+    - base_url: http://sonarr:8989/sonarr
+      api_key: !ENV SONARR__AUTH__APIKEY
+  radarr:
+    - base_url: http://radarr:7878/radarr
+      api_key: !ENV RADARR__AUTH__APIKEY
+
+download_clients:
+  sabnzbd:
+    - base_url: http://sabnzbd:8080/sabnzbd
+      api_key: !ENV SABNZBD__API_KEY
