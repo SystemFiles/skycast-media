@@ -24,7 +24,6 @@ configMapGenerator:
   - name: recyclarr
     files:
       - recyclarr.yml=recyclarr-cfg.yml
-      - recyclarr.yml
   - name: decluttarr
     files:
       - config.yaml=decluttarr-cfg.yml
