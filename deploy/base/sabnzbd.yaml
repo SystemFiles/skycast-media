@@ -38,6 +38,11 @@ spec:
               port: http
             timeoutSeconds: 5
             failureThreshold: 6
+          resources:
+            requests:
+              memory: 1Gi
+            limits:
+              memory: 8Gi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
