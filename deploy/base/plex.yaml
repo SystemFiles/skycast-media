@@ -101,7 +101,8 @@ spec:
             failureThreshold: 6
           resources:
             requests:
-              memory: 2Gi
+              cpu: "4"
+              memory: 16Gi
             limits:
               memory: 16Gi
           securityContext:
