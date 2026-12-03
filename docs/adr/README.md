@@ -35,3 +35,4 @@ we picked one. ADRs use the [MADR](https://adr.github.io/madr/) format
 | [0008](0008-task-and-mise.md) | Run repo commands with Task and pin their tools with mise | accepted |
 | [0009](0009-lint-pull-requests.md) | Lint workflows, secrets and manifests on every pull request | accepted |
 | [0010](0010-sabnzbd-incomplete-on-local-volume.md) | Keep SABnzbd's incomplete downloads on a local volume mounted over `/data/usenet/incomplete` | accepted |
+| [0011](0011-clean-up-downloads-with-decluttarr.md) | Clean up failed and stuck downloads with Decluttarr | accepted |
