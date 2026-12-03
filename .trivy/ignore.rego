@@ -16,3 +16,9 @@ ignore if {
 		"Container 'sonarr' of Deployment 'sonarr' should set 'securityContext.readOnlyRootFilesystem' to true",
 	}
 }
+
+# The notifications script names the env var PUSHOVER_APP_TOKEN; the value comes from a Secret.
+ignore if {
+	input.ID == "KSV-0109"
+	startswith(input.Message, "ConfigMap 'notifications-")
+}

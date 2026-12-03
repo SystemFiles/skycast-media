@@ -46,6 +46,6 @@ tasks:
       - test -f {{.API_KEYS}}
     cmds:
       - |
-        for key in SONARR__AUTH__APIKEY RADARR__AUTH__APIKEY PROWLARR__AUTH__APIKEY SABNZBD__API_KEY RECYCLARR_API_KEY; do
+        for key in SONARR__AUTH__APIKEY RADARR__AUTH__APIKEY PROWLARR__AUTH__APIKEY SABNZBD__API_KEY RECYCLARR_API_KEY SEERR_API_KEY PUSHOVER_APP_TOKEN PUSHOVER_USER_KEY; do
           echo "$key=$(openssl rand -hex 16)"
         done > {{.API_KEYS}}

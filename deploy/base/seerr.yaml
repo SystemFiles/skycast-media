@@ -38,6 +38,11 @@ spec:
                 secretKeyRef:
                   name: skycast-media-db-app
                   key: password
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: skycast-media-api-keys
+                  key: SEERR_API_KEY
           ports:
             - name: http
               containerPort: 5055

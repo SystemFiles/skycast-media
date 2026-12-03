@@ -17,6 +17,7 @@ resources:
   - sabnzbd.yaml
   - recyclarr.yaml
   - decluttarr.yaml
+  - notifications.yaml
 configMapGenerator:
   - name: skycast-media-env
     envs:
@@ -27,3 +28,7 @@ configMapGenerator:
   - name: decluttarr
     files:
       - config.yaml=decluttarr-cfg.yml
+  - name: notifications
+    files:
+      - notifications.py
+      - notifications.json=notifications-cfg.json

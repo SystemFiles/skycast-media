@@ -1,0 +1,43 @@
+{
+  "sonarr": {
+    "url": "http://sonarr:8989/sonarr",
+    "notification": {
+      "name": "Pushover",
+      "implementation": "Pushover",
+      "configContract": "PushoverSettings",
+      "onGrab": true,
+      "onDownload": true,
+      "onUpgrade": true,
+      "onHealthIssue": true,
+      "onHealthRestored": true,
+      "onApplicationUpdate": true,
+      "onManualInteractionRequired": true,
+      "fields": [{ "name": "priority", "value": 0 }]
+    }
+  },
+  "radarr": {
+    "url": "http://radarr:7878/radarr",
+    "notification": {
+      "name": "Pushover",
+      "implementation": "Pushover",
+      "configContract": "PushoverSettings",
+      "onGrab": true,
+      "onDownload": true,
+      "onUpgrade": true,
+      "onHealthIssue": true,
+      "onHealthRestored": true,
+      "onApplicationUpdate": true,
+      "onManualInteractionRequired": true,
+      "fields": [{ "name": "priority", "value": 0 }]
+    }
+  },
+  "seerr": {
+    "url": "http://seerr:5055",
+    "pushover": {
+      "enabled": true,
+      "embedPoster": true,
+      "types": 30,
+      "options": { "sound": "" }
+    }
+  }
+}
