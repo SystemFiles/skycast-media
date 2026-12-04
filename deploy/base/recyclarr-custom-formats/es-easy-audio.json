@@ -1,0 +1,16 @@
+{
+  "trash_id": "es-easy-audio",
+  "name": "ES - Easy audio",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "ES - Easy audio",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\bAAC\\b|\\bE?AC-?3\\b|\\bDDP?\\b|\\bDD\\+|\\bDDP?[ .]?[0-9]"
+      }
+    }
+  ]
+}

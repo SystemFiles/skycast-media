@@ -1,0 +1,16 @@
+{
+  "trash_id": "es-x264-avc",
+  "name": "ES - x264/AVC",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "ES - x264/AVC",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\b[xh][ .]?264\\b|\\bAVC\\b"
+      }
+    }
+  ]
+}

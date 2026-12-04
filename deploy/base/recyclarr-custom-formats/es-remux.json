@@ -1,0 +1,16 @@
+{
+  "trash_id": "es-remux",
+  "name": "ES - Remux",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "ES - Remux",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\bRemux\\b"
+      }
+    }
+  ]
+}

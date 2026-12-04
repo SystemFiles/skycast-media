@@ -46,9 +46,17 @@ spec:
             - name: recyclarr-yml
               mountPath: /config/recyclarr.yml
               subPath: recyclarr.yml
+            - name: recyclarr-yml
+              mountPath: /config/settings.yml
+              subPath: settings.yml
+            - name: custom-formats
+              mountPath: /config/custom-formats
       volumes:
         - name: config
           emptyDir: {}
         - name: recyclarr-yml
           configMap:
             name: recyclarr
+        - name: custom-formats
+          configMap:
+            name: recyclarr-custom-formats

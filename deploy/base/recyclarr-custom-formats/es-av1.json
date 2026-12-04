@@ -1,0 +1,16 @@
+{
+  "trash_id": "es-av1",
+  "name": "ES - AV1",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "ES - AV1",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\bAV1\\b"
+      }
+    }
+  ]
+}

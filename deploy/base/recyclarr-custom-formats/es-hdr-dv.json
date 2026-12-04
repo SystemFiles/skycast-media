@@ -1,0 +1,16 @@
+{
+  "trash_id": "es-hdr-dv",
+  "name": "ES - HDR/DV",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "ES - HDR/DV",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\bHDR(10)?(\\+|Plus)?\\b|\\bDV\\b|\\bDoVi\\b|Dolby[ .]?Vision"
+      }
+    }
+  ]
+}
