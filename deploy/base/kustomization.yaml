@@ -17,6 +17,7 @@ resources:
   - sabnzbd.yaml
   - recyclarr.yaml
   - decluttarr.yaml
+  - tautulli.yaml
 configMapGenerator:
   - name: skycast-media-env
     envs:
