@@ -11,6 +11,52 @@ sonarr:
           enabled: true
           except:
             - "Size: over 55 GB"
+      - name: Easy Stream 1080p
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
+          until_quality: WEB 1080p
+          until_score: 130
+        min_format_score: -500
+        min_upgrade_format_score: 10
+        qualities: &easy-stream-qualities
+          - name: WEB 1080p
+            qualities: [WEBDL-1080p, WEBRip-1080p]
+          - name: Bluray-1080p
+          - name: HDTV-1080p
+          - name: Bluray-720p
+          - name: WEB 720p
+            qualities: [WEBDL-720p, WEBRip-720p]
+          - name: HDTV-720p
+          - name: Bluray-576p
+          - name: Bluray-480p
+          - name: WEB 480p
+            qualities: [WEBDL-480p, WEBRip-480p]
+          - name: DVD
+          - name: SDTV
+    custom_formats: &easy-stream-custom-formats
+      - trash_ids: [es-x264-avc]
+        score: 100
+        assign_scores_to: [name: Easy Stream 1080p]
+      - trash_ids: [es-x265-hevc]
+        score: -50
+        assign_scores_to: [name: Easy Stream 1080p]
+      - trash_ids: [es-av1]
+        score: -200
+        assign_scores_to: [name: Easy Stream 1080p]
+      - trash_ids: [es-10bit, es-hdr-dv]
+        score: -100
+        assign_scores_to: [name: Easy Stream 1080p]
+      - trash_ids: [es-easy-audio]
+        score: 30
+        assign_scores_to: [name: Easy Stream 1080p]
+      - trash_ids: [es-heavy-audio]
+        score: -30
+        assign_scores_to: [name: Easy Stream 1080p]
+      - trash_ids: [es-remux]
+        score: -1000
+        assign_scores_to: [name: Easy Stream 1080p]
 
 radarr:
   radarr:
@@ -22,3 +68,15 @@ radarr:
       - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB
         reset_unmatched_scores:
           enabled: true
+      - name: Easy Stream 1080p
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
+          until_quality: WEB 1080p
+          until_score: 130
+        min_format_score: -500
+        min_upgrade_format_score: 10
+        language: Original
+        qualities: *easy-stream-qualities
+    custom_formats: *easy-stream-custom-formats

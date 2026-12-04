@@ -24,6 +24,17 @@ configMapGenerator:
   - name: recyclarr
     files:
       - recyclarr.yml=recyclarr-cfg.yml
+      - settings.yml=recyclarr-settings.yml
+  - name: recyclarr-custom-formats
+    files:
+      - recyclarr-custom-formats/es-x264-avc.json
+      - recyclarr-custom-formats/es-x265-hevc.json
+      - recyclarr-custom-formats/es-av1.json
+      - recyclarr-custom-formats/es-10bit.json
+      - recyclarr-custom-formats/es-hdr-dv.json
+      - recyclarr-custom-formats/es-easy-audio.json
+      - recyclarr-custom-formats/es-heavy-audio.json
+      - recyclarr-custom-formats/es-remux.json
   - name: decluttarr
     files:
       - config.yaml=decluttarr-cfg.yml

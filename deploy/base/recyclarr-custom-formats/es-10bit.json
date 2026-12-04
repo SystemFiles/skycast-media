@@ -1,0 +1,16 @@
+{
+  "trash_id": "es-10bit",
+  "name": "ES - 10bit",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "ES - 10bit",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "10[ .-]?bit|\\bHi10"
+      }
+    }
+  ]
+}

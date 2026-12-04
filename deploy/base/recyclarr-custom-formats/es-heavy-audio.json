@@ -1,0 +1,16 @@
+{
+  "trash_id": "es-heavy-audio",
+  "name": "ES - Heavy audio",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "ES - Heavy audio",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\bTrueHD\\b|\\bDTS[ .-]?(HD|MA|X)\\b|\\bDTS\\b"
+      }
+    }
+  ]
+}
