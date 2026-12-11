@@ -60,7 +60,7 @@ the least work, and the rest is the smallest set that automates Usenet.
   The other apps have no node selector.
 * **Left out:** Deluge and FlareSolverr (torrent only; Usenet indexers have
   APIs), Unpackerr (SABnzbd unpacks), a VPN (Usenet runs over TLS to the
-  provider), Bazarr and Tautulli (add later if needed).
+  provider), and Bazarr (add later if needed).
 * **Needed from outside:** a Plex Pass, a Usenet provider, and one or more
   Usenet indexer accounts. The human buys these.
 
