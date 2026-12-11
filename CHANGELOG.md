@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/SystemFiles/skycast-media/compare/v0.1.0...v0.1.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **sabnzbd:** allow the web UI from the home gateway ([#55](https://github.com/SystemFiles/skycast-media/issues/55)) ([576710b](https://github.com/SystemFiles/skycast-media/commit/576710bf1a947d3763880d9e7130c276a3326431))
+
 ## [0.1.0](https://github.com/SystemFiles/skycast-media/compare/v0.0.0...v0.1.0) (2026-12-11)
 
 
