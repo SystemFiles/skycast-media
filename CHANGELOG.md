@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.0](https://github.com/SystemFiles/skycast-media/compare/v0.0.0...v0.1.0) (2026-12-11)
+
+
+### Features
+
+* **plex:** fixed resources and RAM-backed transcode dir ([#49](https://github.com/SystemFiles/skycast-media/issues/49)) ([ada1155](https://github.com/SystemFiles/skycast-media/commit/ada11558e23c72c5d0e1559e6a7aa3b5d708c74b))
+* **recyclarr:** sync Easy Stream 1080p profile and its custom formats ([#50](https://github.com/SystemFiles/skycast-media/issues/50)) ([8c412bb](https://github.com/SystemFiles/skycast-media/commit/8c412bb8efaba7d56c6c1d56bc59ee942952faa8))
+* **sabnzbd:** raise memory to 8Gi for article caching ([#47](https://github.com/SystemFiles/skycast-media/issues/47)) ([cd0b5fa](https://github.com/SystemFiles/skycast-media/commit/cd0b5fa50d60c3c61e055bae673c842368e17899))
+* **tautulli:** add Tautulli behind oauth2-proxy at /tautulli ([#52](https://github.com/SystemFiles/skycast-media/issues/52)) ([42e5e36](https://github.com/SystemFiles/skycast-media/commit/42e5e36b4217a97b8e706b2b4e3040153831cf26))
+
+
+### Bug Fixes
+
+* bind Tautulli to IPv6 and drop Plex CPU request ([#53](https://github.com/SystemFiles/skycast-media/issues/53)) ([177556d](https://github.com/SystemFiles/skycast-media/commit/177556d156bc5e106ddc49ebc96f6ee23db90bbe))
+* **recyclarr:** drop stale 'Size: over 55 GB' from Sonarr WEB-1080p except list ([#51](https://github.com/SystemFiles/skycast-media/issues/51)) ([5a0c00b](https://github.com/SystemFiles/skycast-media/commit/5a0c00be47116c33bd6b295a35add555e1e72b98))
+
 ## 0.0.0 (2026-12-03)
 
 
