@@ -16,9 +16,3 @@ ignore if {
 		"Container 'sonarr' of Deployment 'sonarr' should set 'securityContext.readOnlyRootFilesystem' to true",
 	}
 }
-
-# Tautulli's admin/admin login is deliberately not secret: oauth2-proxy and Keycloak are the gate.
-ignore if {
-	input.ID == "KSV-0109"
-	regex.match(`^ConfigMap 'skycast-media-env-[a-z0-9]+' in 'skycast-media' namespace stores secrets in key\(s\) or value\(s\) '\{"TAUTULLI_ALLOW_PUBLIC_NO_PASSWORD", "TAUTULLI_HTTP_PASSWORD"\}'$`, input.Message)
-}

@@ -49,7 +49,7 @@ spec:
             - name: OAUTH2_PROXY_HTTP_ADDRESS
               value: "[::]:4180"
             - name: OAUTH2_PROXY_UPSTREAMS
-              value: http://prowlarr:9696/prowlarr/,http://sonarr:8989/sonarr/,http://radarr:7878/radarr/,http://sabnzbd:8080/sabnzbd/,http://tautulli:8181/tautulli/
+              value: http://prowlarr:9696/prowlarr/,http://sonarr:8989/sonarr/,http://radarr:7878/radarr/,http://sabnzbd:8080/sabnzbd/
           ports:
             - name: http
               containerPort: 4180

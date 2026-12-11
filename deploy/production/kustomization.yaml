@@ -20,10 +20,3 @@ patches:
       - op: add
         path: /spec/storageClassName
         value: nfs
-  - target:
-      kind: PersistentVolumeClaim
-      name: tautulli-config
-    patch: |-
-      - op: add
-        path: /spec/storageClassName
-        value: proxmox-local-lvm
