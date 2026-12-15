@@ -1,0 +1,16 @@
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: skycast-media-mcp
+  namespace: skycast-media
+  labels:
+    app.kubernetes.io/part-of: skycast-media
+    kube.sykesdev.ca/purpose: general
+spec:
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/part-of: skycast-media
+        kube.sykesdev.ca/purpose: general
+      name: skycast-media-mcp
+      namespace: skycast-media

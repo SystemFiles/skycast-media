@@ -36,3 +36,4 @@ we picked one. ADRs use the [MADR](https://adr.github.io/madr/) format
 | [0009](0009-lint-pull-requests.md) | Lint workflows, secrets and manifests on every pull request | accepted |
 | [0010](0010-sabnzbd-incomplete-on-local-volume.md) | Keep SABnzbd's incomplete downloads on a local volume mounted over `/data/usenet/incomplete` | accepted |
 | [0011](0011-clean-up-downloads-with-decluttarr.md) | Clean up failed and stuck downloads with Decluttarr | accepted |
+| [0012](0012-media-config-mcp.md) | Run a public MCP server so Grok Bot can manage app settings | accepted |

@@ -12,6 +12,7 @@ resources:
   - oauth2-proxy.yaml
   - plex-account.yaml
   - httproutes.yaml
+  - mcp-seerr-api-key.yaml
 patches:
   - target:
       kind: PersistentVolumeClaim

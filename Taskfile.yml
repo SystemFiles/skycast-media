@@ -40,6 +40,12 @@ tasks:
       - kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.37.3 -summary .rendered/
       - trivy config --quiet --severity HIGH,CRITICAL --exit-code 1 --skip-version-check --skip-check-update --ignore-policy .trivy/ignore.rego .rendered/
 
+  test:
+    desc: Test and build the MCP server
+    cmds:
+      - go test ./...
+      - go build -trimpath -o /tmp/skycast-media-mcp ./cmd/skycast-media-mcp
+
   api-keys:
     internal: true
     status:

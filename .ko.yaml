@@ -1,0 +1,9 @@
+defaultBaseImage: gcr.io/distroless/static-debian12:nonroot
+builds:
+  - id: skycast-media-mcp
+    main: ./cmd/skycast-media-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s
+      - -w

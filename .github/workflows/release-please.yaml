@@ -13,6 +13,37 @@ jobs:
       contents: write
       pull-requests: write
     runs-on: ${{ github.event.repository.name }}
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - id: release
         uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+
+  # Tags created with GITHUB_TOKEN start no workflows, so the release image
+  # is built in this job. ko publishes it without a container runtime; the
+  # skycast-media runner has no SYS_ADMIN for buildah.
+  image:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: 2026.11.16
+          install_args: go
+      - name: Publish image
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE_TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+          go install github.com/google/ko@v0.18.0
+          KO_DOCKER_REPO=ghcr.io/systemfiles/skycast-media-mcp ko build --bare --tags "$IMAGE_TAG" ./cmd/skycast-media-mcp

@@ -1,0 +1,18 @@
+{
+  "listen": ":8080",
+  "log_level": "info",
+  "timeout": "30s",
+  "apps": {
+    "sonarr": {"url": "http://sonarr.skycast-media.svc.cluster.local:8989/sonarr"},
+    "radarr": {"url": "http://radarr.skycast-media.svc.cluster.local:7878/radarr"},
+    "prowlarr": {"url": "http://prowlarr.skycast-media.svc.cluster.local:9696/prowlarr"},
+    "sabnzbd": {"url": "http://sabnzbd.skycast-media.svc.cluster.local:8080/sabnzbd"},
+    "seerr": {"url": "http://seerr.skycast-media.svc.cluster.local:5055"},
+    "plex": {"url": "http://plex.skycast-media.svc.cluster.local:32400"}
+  },
+  "oauth": {
+    "issuer": "https://auth.apps.sykesdev.ca/realms/sykesdev",
+    "resource": "https://skycast-media-mcp.apps.sykesdev.ca/mcp",
+    "required_group": "skycast-media-mcp"
+  }
+}

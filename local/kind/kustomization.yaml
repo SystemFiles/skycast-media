@@ -27,3 +27,10 @@ patches:
       - op: replace
         path: /spec/instances
         value: 1
+  - target:
+      kind: Deployment
+      name: mcp
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 0
