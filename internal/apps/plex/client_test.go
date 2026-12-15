@@ -27,7 +27,7 @@ func TestLibrariesAndPreferencesHideToken(t *testing.T) {
 				if r.URL.Query().Get("type") != "movie" || r.URL.Query().Get("location") != "/data/media/movies" {
 					t.Errorf("query %s", r.URL.RawQuery)
 				}
-				_, _ = w.Write([]byte(`{"MediaContainer":{"Directory":[{"title":"Movies"}]}}`))
+				w.WriteHeader(http.StatusCreated)
 				return
 			}
 			_, _ = w.Write([]byte(`{"MediaContainer":{"Directory":[{"title":"Movies","key":"1"}]}}`))

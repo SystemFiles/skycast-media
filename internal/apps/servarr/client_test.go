@@ -20,7 +20,7 @@ func TestUpdateConfigKeepsAPIKeyOutOfTheResult(t *testing.T) {
 			http.Error(w, "no", http.StatusUnauthorized)
 			return
 		}
-		if r.URL.Path != "/sonarr/api/v3/config/host" {
+		if r.URL.Path != "/sonarr/api/v3/config/host" && r.URL.Path != "/sonarr/api/v3/config/host/1" {
 			http.NotFound(w, r)
 			return
 		}
@@ -30,11 +30,11 @@ func TestUpdateConfigKeepsAPIKeyOutOfTheResult(t *testing.T) {
 			_, _ = w.Write(b)
 			return
 		}
-		_, _ = w.Write([]byte(`{"instanceName":"Sonarr","apiKey":"` + key + `","urlBase":"/sonarr"}`))
+		_, _ = w.Write([]byte(`{"id":1,"instanceName":"Sonarr","apiKey":"` + key + `","urlBase":"/sonarr"}`))
 	}))
 	defer srv.Close()
 
-	c := New("sonarr", srv.URL+"/sonarr", "v3", key, time.Second, redact.New([]string{key}).Apply)
+	c := New("sonarr", srv.URL+"/sonarr", key, time.Second, redact.New([]string{key}).Apply)
 	out, err := c.UpdateConfig(context.Background(), "host", map[string]any{
 		"instanceName": "TV",
 		"apiKey":       "should-not-apply",
@@ -54,7 +54,7 @@ func TestUpdateConfigKeepsAPIKeyOutOfTheResult(t *testing.T) {
 }
 
 func TestErrorOmitsAPIKey(t *testing.T) {
-	c := New("sonarr", "http://127.0.0.1:1/sonarr", "v3", "sonarr-test-key-value", 200*time.Millisecond, nil)
+	c := New("sonarr", "http://127.0.0.1:1/sonarr", "sonarr-test-key-value", 200*time.Millisecond, nil)
 	_, err := c.Status(context.Background())
 	if err == nil {
 		t.Fatal("expected error")

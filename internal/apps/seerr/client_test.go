@@ -24,12 +24,17 @@ func TestSaveSonarrStripsAPIKeyFromResult(t *testing.T) {
 		method, path = r.Method, r.URL.Path
 		b, _ := io.ReadAll(r.Body)
 		body = string(b)
-		_, _ = w.Write([]byte(`{"id":3,"hostname":"sonarr","apiKey":"` + sonarrKey + `"}`))
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"id":3,"name":"TV","hostname":"sonarr","port":8989,"apiKey":"` + sonarrKey + `","useSsl":false,"activeProfileId":1,"activeProfileName":"Any","activeDirectory":"/data/media/tv","is4k":false,"enableSeasonFolders":true,"isDefault":true}`))
 	}))
 	defer srv.Close()
 
 	c := New(srv.URL, key, time.Second, redact.New([]string{key, sonarrKey}).Apply)
-	out, err := c.Save(context.Background(), "sonarr", map[string]any{"id": 3, "hostname": "sonarr", "apiKey": sonarrKey})
+	out, err := c.Save(context.Background(), "sonarr", map[string]any{
+		"id": 3, "name": "TV", "hostname": "sonarr", "port": 8989, "apiKey": sonarrKey,
+		"useSsl": false, "activeProfileId": 1, "activeProfileName": "Any", "activeDirectory": "/data/media/tv",
+		"is4k": false, "enableSeasonFolders": true, "isDefault": true,
+	})
 	if err != nil {
 		t.Fatal(err)
 	}

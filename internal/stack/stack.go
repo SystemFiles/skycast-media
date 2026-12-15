@@ -24,9 +24,9 @@ type Stack struct {
 func New(cfg config.Config) *Stack {
 	scrub := redact.New(cfg.SecretValues()).Apply
 	return &Stack{
-		Sonarr:   servarr.New("sonarr", cfg.Apps.Sonarr.URL, "v3", cfg.Apps.Sonarr.APIKey, cfg.Timeout, scrub),
-		Radarr:   servarr.New("radarr", cfg.Apps.Radarr.URL, "v3", cfg.Apps.Radarr.APIKey, cfg.Timeout, scrub),
-		Prowlarr: servarr.New("prowlarr", cfg.Apps.Prowlarr.URL, "v1", cfg.Apps.Prowlarr.APIKey, cfg.Timeout, scrub),
+		Sonarr:   servarr.New("sonarr", cfg.Apps.Sonarr.URL, cfg.Apps.Sonarr.APIKey, cfg.Timeout, scrub),
+		Radarr:   servarr.New("radarr", cfg.Apps.Radarr.URL, cfg.Apps.Radarr.APIKey, cfg.Timeout, scrub),
+		Prowlarr: servarr.New("prowlarr", cfg.Apps.Prowlarr.URL, cfg.Apps.Prowlarr.APIKey, cfg.Timeout, scrub),
 		SABnzbd:  sabnzbd.New(cfg.Apps.SABnzbd.URL, cfg.Apps.SABnzbd.APIKey, cfg.Timeout, scrub),
 		Seerr:    seerr.New(cfg.Apps.Seerr.URL, cfg.Apps.Seerr.APIKey, cfg.Timeout, scrub),
 		Plex:     plex.New(cfg.Apps.Plex.URL, cfg.Apps.Plex.APIKey, cfg.Timeout, scrub),
