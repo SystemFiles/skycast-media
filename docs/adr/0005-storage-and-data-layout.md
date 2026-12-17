@@ -62,7 +62,7 @@ and Postgres takes app state off local disks, so most apps can run anywhere.
   Every `config.xml` setting comes from environment variables (ADR-0007), and
   their data is in Postgres. Losing the `emptyDir` loses logs and cached
   posters only.
-* **Plex transcode directory:** an `emptyDir`, 10 Gi limit.
+* **Plex transcode directory:** an 8Gi RAM-backed `emptyDir` (`medium: Memory`, `sizeLimit: 8Gi`).
 * **File owner:** every pod that mounts `/data` runs as UID/GID `1000`, so
   files moved between apps keep working permissions.
 * **Backups:** none for `/data`. Postgres and Plex `/config` backups are out

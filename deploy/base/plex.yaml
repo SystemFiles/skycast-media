@@ -101,9 +101,9 @@ spec:
             failureThreshold: 6
           resources:
             requests:
-              memory: 16Gi
+              memory: 1Gi
             limits:
-              memory: 16Gi
+              memory: 10Gi
           securityContext:
             allowPrivilegeEscalation: false
           volumeMounts:
