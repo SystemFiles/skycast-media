@@ -38,6 +38,3 @@ configMapGenerator:
   - name: decluttarr
     files:
       - config.yaml=decluttarr-cfg.yml
-  - name: sabnzbd-init
-    files:
-      - 10-sabnzbd-env=sabnzbd-init.sh

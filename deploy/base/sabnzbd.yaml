@@ -25,8 +25,12 @@ spec:
         - name: sabnzbd
           image: ghcr.io/linuxserver/sabnzbd:version-5.2.0
           command:
-            - bash
-            - /sabnzbd-init/10-sabnzbd-env
+            - python3
+            - /app/sabnzbd/SABnzbd.py
+            - --config-file
+            - /config
+            - --server
+            - "::"
           envFrom:
             - configMapRef:
                 name: skycast-media-env
@@ -52,9 +56,6 @@ spec:
               drop:
                 - ALL
           volumeMounts:
-            - name: init
-              mountPath: /sabnzbd-init
-              readOnly: true
             - name: config
               mountPath: /config
             - name: data
@@ -62,9 +63,6 @@ spec:
             - name: incomplete
               mountPath: /data/usenet/incomplete
       volumes:
-        - name: init
-          configMap:
-            name: sabnzbd-init
         - name: config
           persistentVolumeClaim:
             claimName: sabnzbd-config
