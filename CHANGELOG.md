@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/SystemFiles/skycast-media/compare/v0.1.1...v0.1.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **plex:** lower memory request to 1Gi and update ADR-0005 ([#58](https://github.com/SystemFiles/skycast-media/issues/58)) ([76e0d2d](https://github.com/SystemFiles/skycast-media/commit/76e0d2db281871393592a46ec80b2be005d225a4))
+
 ## [0.1.1](https://github.com/SystemFiles/skycast-media/compare/v0.1.0...v0.1.1) (2026-12-11)
 
 
