@@ -20,7 +20,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: data-layout
-          image: plexinc/pms-docker:1.43.5.11079-b3b13e506
+          image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
           command:
             - sh
             - -euc
@@ -36,7 +36,7 @@ spec:
             - name: data
               mountPath: /data
         - name: bootstrap
-          image: plexinc/pms-docker:1.43.5.11079-b3b13e506
+          image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
           command:
             - sh
             - -euc
@@ -79,7 +79,7 @@ spec:
               mountPath: /claim
       containers:
         - name: plex
-          image: plexinc/pms-docker:1.43.5.11079-b3b13e506
+          image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
           envFrom:
             - configMapRef:
                 name: skycast-media-env
