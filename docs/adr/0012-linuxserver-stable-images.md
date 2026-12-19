@@ -15,42 +15,41 @@ Dependabot opened prerelease updates
 ([#61](https://github.com/SystemFiles/skycast-media/pull/61),
 [#63](https://github.com/SystemFiles/skycast-media/pull/63),
 [#65](https://github.com/SystemFiles/skycast-media/pull/65)). Which images
-give Dependabot a stable release to follow?
+and tags give Dependabot a stable release to follow?
 
 ## Decision Drivers
 
-* Dependabot should open updates for stable releases, not develop, nightly
-  or unstable builds
-* Exact image tags, and the same non-root pod settings the stack already uses
+* Dependabot should open updates only for stable releases, never develop,
+  nightly or unstable builds
+* Pinned version tags, and the same non-root pod settings the stack already uses
 * Existing config, ports, URL bases and data paths stay where they are
 
 ## Considered Options
 
-* LinuxServer images pinned to `version-` tags
+* LinuxServer images pinned to bare SemVer tags (`major.minor.patch`)
+* LinuxServer images pinned to `version-` tags (`version-major.minor.patch.build`)
 * Stay on the home-operations images
 * LinuxServer `latest`, `develop`, `nightly` or `unstable` tags
 
 ## Decision Outcome
 
-Chosen option: "LinuxServer images pinned to `version-` tags", because those
-tags are the stable app releases and Dependabot only compares tags with the
-same prefix.
+Chosen option: "LinuxServer images pinned to bare SemVer tags", because
+each bare `major.minor.patch` tag is a canonical version tag matching
+`latest` on ghcr.io, which keeps Dependabot's prerelease filter active.
 
 | App | Image |
 | --- | --- |
-| Sonarr | `ghcr.io/linuxserver/sonarr:version-4.0.20.3014` |
-| Radarr | `ghcr.io/linuxserver/radarr:version-7.0.3.10918` |
-| Prowlarr | `ghcr.io/linuxserver/prowlarr:version-3.1.0.5799` |
-| SABnzbd | `ghcr.io/linuxserver/sabnzbd:version-5.2.0` |
+| Sonarr | `ghcr.io/linuxserver/sonarr:4.0.20` |
+| Radarr | `ghcr.io/linuxserver/radarr:7.0.3` |
+| Prowlarr | `ghcr.io/linuxserver/prowlarr:3.1.0` |
+| SABnzbd | `ghcr.io/linuxserver/sabnzbd:5.2.0` |
 
-Checked on 2026-12-18 against ghcr.io: each pinned tag has the same digest
-as `latest`. Current develop, nightly and unstable builds are other tags
-(`develop`, `develop-version-…`, `nightly`, `nightly-version-…`,
-`unstable`, `unstable-version-…`, `5.2.0-unstable`). There is no
-`version-5.0.0.3119`, `version-7.1.1.11035` or `version-3.2.0.5840`.
-Two old `version-` tags are not plain numeric releases: SABnzbd
-`version-3.1.1RC1` and Radarr `version-v0.2.0.1504`. Both are older than
-the pins above. Dependabot does not propose a lower tag.
+Checked on 2026-12-19 against ghcr.io: each pinned tag shares a digest with
+`latest`. Develop, nightly, unstable and revision-pinned builds use a
+different prefix or suffix (`develop`, `develop-version-…`, `nightly`,
+`unstable`, `5.2.0-unstable`, `4.0.20.3014-ls…`). There is no `5.0.0`,
+`7.1.1` or `3.2.0`. Sonarr's legacy Mono `5.14` tag is higher than `4.0.20`,
+but Dependabot rejects it because `5.14 > latest` (`4.0.20`).
 
 The rest of ADR-0004 still stands and is repeated here so this record is
 enough on its own. Plex stays `plexinc/pms-docker`, Seerr stays
@@ -63,107 +62,102 @@ come from outside the repo.
 
 * **Non-root:** pods stay `runAsNonRoot`, uid/gid/fsGroup 1000, all
   capabilities dropped, `allowPrivilegeEscalation: false`. LinuxServer's
-  non-root doc says to run `/init` as `--user=1000:1000`, and when
-  no-new-privileges is set to mount `/run` owned by that uid and gid.
-  That startup works here: `/run` owned by uid 1000, `/init`, every
-  capability dropped, and Sonarr answered `/sonarr/ping`. Kubernetes
-  cannot make that mount. An emptyDir is uid 0; `fsGroup` only changes
-  the group, to mode 02775. These images ship s6-overlay 3.2.1.0, which
-  then exits: `/run belongs to uid 0 instead of 1000`.
-  `S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES=1` does not
-  accept 02775. A world-writable `/run` (01777) plus that variable gets
-  past preinit, then `s6-applyuidgid` fails with `Operation not
-  permitted` because the capability set is empty, and the app does not
-  listen. The containers therefore run the command the image's non-root
-  service runs, not `/init`. Sonarr, Radarr and Prowlarr set
-  `TMPDIR=/tmp`, because the images point it at `/run/<app>-temp` and
+  non-root doc says to run `/init` as `--user=1000:1000` with `/run` owned
+  by that uid and gid. Kubernetes cannot make that mount: an emptyDir is
+  uid 0, and `fsGroup` only changes the group (mode 02775). s6-overlay
+  3.2.1.0 exits (`/run belongs to uid 0 instead of 1000`), and
+  `S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES=1` does not accept
+  02775. A world-writable `/run` (01777) gets past preinit, then
+  `s6-applyuidgid` fails with `Operation not permitted` because all
+  capabilities are dropped. Each container therefore runs the image's own
+  non-root service command instead of `/init`. Sonarr, Radarr and Prowlarr
+  set `TMPDIR=/tmp`, because the images point it at `/run/<app>-temp` and
   uid 1000 cannot create that directory.
 * **\*arr:** ports 8989, 7878 and 9696, `/config`, `/data`, and the
-  `SONARR__`, `RADARR__` and `PROWLARR__` variables stay. The apps read
-  those variables. The images set `PGGSSENCMODE=disable` for Postgres on
-  Alpine. The command is `Sonarr`, `Radarr` or `Prowlarr` with
-  `-nobrowser -data=/config`.
-* **SABnzbd:** port 8080, `/config` (ini at `/config/sabnzbd.ini`), `/data`
-  and the incomplete volume stay. The command is the image's non-root
-  service command: `python3 /app/sabnzbd/SABnzbd.py --config-file /config
-  --server ::`. The config volume already holds the API key, host
-  whitelist, `inet_exposure = 4`, URL base and download folders. SABnzbd
-  keeps them. The image has no variables for those settings, and this
-  decision adds no script to rewrite the ini. A new empty config volume
-  would not get the Git API key or host whitelist.
+  `SONARR__`, `RADARR__` and `PROWLARR__` variables stay. The images set
+  `PGGSSENCMODE=disable` for Postgres on Alpine. The command is `Sonarr`,
+  `Radarr` or `Prowlarr` with `-nobrowser -data=/config`.
+* **SABnzbd:** port 8080, `/config` (`/config/sabnzbd.ini`), `/data` and
+  the incomplete volume stay. The command is `python3` with
+  `/app/sabnzbd/SABnzbd.py --config-file /config --server ::`. The config
+  volume already holds the API key, host whitelist, `inet_exposure = 4`,
+  URL base and download folders. SABnzbd keeps them. The unused
+  `SABNZBD__HOST_WHITELIST_ENTRIES` env var and SABnzbd's API-keys secret
+  mount are removed (`SABNZBD__API_KEY` stays in `skycast-media-api-keys`
+  for Decluttarr). A new empty config volume would not get the Git API key
+  or host whitelist.
 
 ### Consequences
 
-* Good, because Dependabot's next update is another `version-` tag, which
-  is how LinuxServer publishes stable releases
-* Good, because the pods still do not run as root
-* Good, because the SABnzbd config volume keeps its settings
-* Bad, because the containers do not run `/init`. Docker mods and custom
-  services do not run. `/init` needs a `/run` owned by uid 1000, which
-  these pod settings cannot provide on Kubernetes
+* Good, because Dependabot only proposes bare SemVer tags that are not
+  prereleases and do not exceed `latest`
+* Good, because the pods still run non-root with all capabilities dropped
+* Good, because the SABnzbd config volume keeps its settings and dead
+  home-operations env config is removed
+* Bad, because the containers do not run `/init`, so LinuxServer Docker
+  mods and custom services do not run
+* Bad, because bare `major.minor.patch` tags move on LinuxServer `-lsN`
+  OS rebuilds and 4th-segment build hotfixes (Dependabot cannot update
+  `-lsN` suffixes because it treats each `-lsN` as a distinct suffix)
 * Bad, because SABnzbd no longer rewrites its API key and host whitelist
-  from the environment on every start. The copy in the config volume is
-  what the app uses
-* Bad, because a newer `version-` tag that is not a stable release would
-  be offered. Current develop, nightly and unstable builds are not
-  published that way. The old `version-3.1.1RC1` tag is a lower version
+  from the environment on startup
 * Bad, because GHCR has no cooldown publication date, so the weekly
   cooldown cannot delay these image updates
 
 ### Confirmation
 
-* `latest` and the pinned `version-` tag share a digest. `develop`,
-  `nightly` and `unstable` do not.
-* With `/run` owned by uid 1000, `/init` and every capability dropped,
-  Sonarr answers `/sonarr/ping`. With `/run` owned by root and group
-  1000, `/init` does not.
-* Sonarr, Radarr and Prowlarr, started as uid 1000 with every capability
+* `latest` and the pinned bare SemVer tag share a digest on ghcr.io for
+  all four apps; `develop` and `unstable` do not.
+* Sonarr, Radarr and Prowlarr, started as uid 1000 with all capabilities
   dropped, `TMPDIR=/tmp` and the image's service command, answer
   `/sonarr/ping`, `/radarr/ping` and `/prowlarr/ping`.
-* SABnzbd, started the same way with the image's service command and an
-  existing ini, answers `/sabnzbd/api?mode=version`. The API key, host
-  whitelist, `inet_exposure`, download folders and server entry stay.
+* SABnzbd, started the same way with the image's service command, answers
+  `/sabnzbd/api?mode=version` on both an existing ini and a fresh `/config`.
 
 ## Pros and Cons of the Options
 
+### LinuxServer bare SemVer tags
+
+* Good, because `latest` shares a digest with the canonical bare tag, so
+  Dependabot's `prerelease?` check stays enabled and rejects any tag above
+  `latest` or with a prerelease suffix/name
+* Good, because develop, nightly, unstable and `-lsN` tags have a prefix
+  or suffix and are excluded by Dependabot's tag comparison
+* Bad, because `/init` cannot run under these Kubernetes pod settings
+* Bad, because the tag is mutable across `-lsN` rebuilds and 4th-segment
+  hotfixes
+
 ### LinuxServer `version-` tags
 
-* Good, because `latest` points at the stable `version-` tag
-* Good, because current develop, nightly and unstable tags use a
-  different prefix or suffix, so Dependabot does not treat them as
-  updates of a `version-` pin. `version-3.1.1RC1` shares the prefix and
-  is lower than `version-5.2.0`
-* Bad, because `/init` needs `/run` owned by uid 1000, and a Kubernetes
-  emptyDir under these pod settings is owned by root
+* Good, because they include the 4th-segment build number for `*arr` apps
+* Bad, because Dependabot resolves `latest` to the canonical 3-segment bare
+  tag (`4.0.20`), sees `4.0.20.3014 > 4.0.20`, classifies the current tag
+  as a prerelease, and disables `remove_prereleases` for Sonarr, Radarr and
+  Prowlarr
 
 ### Stay on home-operations
 
-* Good, because those images already run as uid 1000 and apply the
-  SABnzbd settings from the environment
-* Bad, because the published Sonarr, Radarr and Prowlarr tags are develop
-  builds, and Dependabot opens those as upgrades
+* Good, because those images run natively as uid 1000 and apply SABnzbd
+  settings from environment variables
+* Bad, because Sonarr, Radarr and Prowlarr publish develop builds and
+  Dependabot opens prerelease upgrades
 
 ### LinuxServer floating or prerelease tags
 
-* Good, because `latest` is the same build as the stable `version-` tag
-* Bad, because `latest` is not an exact tag, and `develop`, `nightly` and
-  `unstable` are the prereleases this change is avoiding
+* Good, because `latest` tracks the current stable build
+* Bad, because `latest` is unpinned, and `develop`, `nightly` and
+  `unstable` are the prereleases this change avoids
 
 ## More Information
 
 * This supersedes [ADR-0004](0004-media-stack-apps.md).
-* Dependabot compares Docker tags that share a prefix and suffix
-  (`dependabot-core` `docker/lib/dependabot/docker/tag.rb`) and skips tags
-  it classifies as pre-releases. A `version-` pin is not one. `develop`,
-  `nightly`, `unstable`, `develop-version-…` and `5.2.0-unstable` do not
-  share that prefix and empty suffix. `latest` is not a canonical version
-  tag here (its name is not the bare version), so Dependabot does not use
-  it to reject a higher `version-` tag. The prefix match is what keeps
-  those prereleases out. SABnzbd `version-3.1.1RC1` and Radarr
-  `version-v0.2.0.1504` are old `version-` tags and are lower than the
-  pins, so they are not upgrades. No ignore rule was added: Docker
-  ignore rules do not accept globs.
+* In `dependabot-core` (`docker/lib/dependabot/docker/tag.rb` and
+  `update_checker.rb`), `comparable_to?` requires equal prefix, suffix and
+  format, and `find_latest_tag` matches `latest`'s digest against canonical
+  bare tags (`name == numeric_version`). Because `4.0.20`, `7.0.3`, `3.1.0`
+  and `5.2.0` match `latest`, `prerelease?` is `false` for all four pins
+  and `remove_prereleases` rejects both prerelease-named tags and any tag
+  comparing higher than `latest` (including Sonarr's legacy `5.14` tag).
 * [ADR-0007](0007-configuration-in-code.md) says the home-operations image
   writes the SABnzbd API key and host whitelist on startup. That image is
-  no longer used. Those values are already in `sabnzbd.ini` on the config
-  volume. LinuxServer reads that file and does not rewrite it.
+  no longer used; those values live in `sabnzbd.ini` on the config volume.

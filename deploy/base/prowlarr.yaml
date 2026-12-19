@@ -23,7 +23,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: prowlarr
-          image: ghcr.io/linuxserver/prowlarr:version-3.1.0.5799
+          image: ghcr.io/linuxserver/prowlarr:3.1.0
           workingDir: /app/prowlarr/bin
           command:
             - /app/prowlarr/bin/Prowlarr
