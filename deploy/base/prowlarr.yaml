@@ -23,13 +23,21 @@ spec:
           type: RuntimeDefault
       containers:
         - name: prowlarr
-          image: ghcr.io/home-operations/prowlarr:3.1.0.5799
+          image: ghcr.io/linuxserver/prowlarr:3.1.0
+          workingDir: /app/prowlarr/bin
+          command:
+            - /app/prowlarr/bin/Prowlarr
+          args:
+            - -nobrowser
+            - -data=/config
           envFrom:
             - configMapRef:
                 name: skycast-media-env
             - secretRef:
                 name: skycast-media-api-keys
           env:
+            - name: TMPDIR
+              value: /tmp
             - name: PROWLARR__POSTGRES__USER
               valueFrom:
                 secretKeyRef:
