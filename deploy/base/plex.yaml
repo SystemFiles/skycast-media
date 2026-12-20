@@ -47,6 +47,12 @@ spec:
                 printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' \
                   '<Preferences IPNetworkType="v6only" customConnections="https://plex.apps.sykesdev.ca:443" FriendlyName="skycast-media" GdmEnabled="0" ScheduledLibraryUpdatesEnabled="1" ScannerLowPriority="1"/>' > "$f"
               fi
+              lan="2602:81d:b000:13::/64, 2602:81d:b000:35::/64, 10.13.0.0/24, 10.35.20.0/24"
+              if grep -q 'LanNetworksBandwidth=' "$f"; then
+                sed -i -E "s|LanNetworksBandwidth=\"[^\"]*\"|LanNetworksBandwidth=\"$lan\"|" "$f"
+              else
+                sed -i -E "s|/>| LanNetworksBandwidth=\"$lan\"/>|" "$f"
+              fi
               t=$(sed -n 's/.*PlexOnlineToken="\([^"]*\)".*/\1/p' "$f")
               if [ -n "$t" ] && [ "$(curl -sS -o /dev/null -w '%{http_code}' -H "X-Plex-Token: $t" -H "X-Plex-Client-Identifier: skycast-media" https://plex.tv/api/v2/user)" = 401 ]; then
                 sed -i -E 's/ PlexOnline(Token|Username|Mail|Home)="[^"]*"//g' "$f"
