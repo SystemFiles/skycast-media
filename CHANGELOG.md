@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0](https://github.com/SystemFiles/skycast-media/compare/v0.1.1...v0.2.0) (2026-12-21)
+
+
+### Features
+
+* **plex:** schedule on Intel GPU worker for VAAPI transcoding ([#71](https://github.com/SystemFiles/skycast-media/issues/71)) ([17e30d8](https://github.com/SystemFiles/skycast-media/commit/17e30d89020d0e2906861acee316d7d07208a5ad))
+
+
+### Bug Fixes
+
+* **deploy:** use LinuxServer stable images ([#66](https://github.com/SystemFiles/skycast-media/issues/66)) ([81df135](https://github.com/SystemFiles/skycast-media/commit/81df135c862ee1e1517dbb2115902d318c0abee3))
+* **plex:** disable HTTPRoute request timeout for long media streams ([#67](https://github.com/SystemFiles/skycast-media/issues/67)) ([94467fc](https://github.com/SystemFiles/skycast-media/commit/94467fc957cd5e64026e25f0a2d0fb9e81ea8ee4))
+* **plex:** include VLAN 35 IPv6 subnet in LAN networks ([#68](https://github.com/SystemFiles/skycast-media/issues/68)) ([72eccab](https://github.com/SystemFiles/skycast-media/commit/72eccab883ce0b9fefe7972053c7facf122780ad))
+* **plex:** lower memory request to 1Gi and update ADR-0005 ([#58](https://github.com/SystemFiles/skycast-media/issues/58)) ([76e0d2d](https://github.com/SystemFiles/skycast-media/commit/76e0d2db281871393592a46ec80b2be005d225a4))
+* **plex:** raise remote bandwidth cap for 155 Mbps upload ([#70](https://github.com/SystemFiles/skycast-media/issues/70)) ([f3abc06](https://github.com/SystemFiles/skycast-media/commit/f3abc06478a9af84ec2772ae979410358e2c2d3c))
+
 ## [0.1.1](https://github.com/SystemFiles/skycast-media/compare/v0.1.0...v0.1.1) (2026-12-11)
 
 
