@@ -22,7 +22,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: recyclarr
-          image: ghcr.io/recyclarr/recyclarr:9.0.0
+          image: ghcr.io/recyclarr/recyclarr:9.2.0
           envFrom:
             - configMapRef:
                 name: skycast-media-env
