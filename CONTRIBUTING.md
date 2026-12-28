@@ -2,6 +2,11 @@
 
 Rules are in [AGENTS.md](AGENTS.md); they bind humans too.
 
+## Layout
+
+- `deploy/base`: the manifests every environment shares
+- `deploy/production`: what the platform deploys
+
 ## Every change
 
 1. Read the [ADRs](docs/adr/) that touch your area.
