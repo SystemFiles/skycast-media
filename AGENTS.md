@@ -2,7 +2,7 @@
 
 ## Overview
 
-The media stack on the sykesdev platform (ADR-0004). Argo CD deploys `deploy/production` from `main`. Layout and local runs: `README.md`.
+The media stack on the sykesdev platform (ADR-0004). Argo CD deploys `deploy/production` from `main`. Layout: `README.md`.
 
 ## Hard rules for this repo
 
@@ -40,4 +40,4 @@ The media stack on the sykesdev platform (ADR-0004). Argo CD deploys `deploy/pro
 
 ## Commands
 
-`mise install`, then `task lint`. `task up` / `task down` for the local kind cluster.
+`mise install`, then `task lint`. There is no local kind cluster. Agents validate with `task lint` only; do not start a local cluster.
