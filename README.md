@@ -45,5 +45,5 @@ See [ADR-0006](docs/adr/0006-exposure-and-sign-in.md).
 
 ## More
 
-- Local setup, repo layout, and contribution rules: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Repo layout and contribution rules: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Architecture decisions: [docs/adr/](docs/adr/)
